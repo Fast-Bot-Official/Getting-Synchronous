@@ -7,7 +7,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -22,6 +22,7 @@
             --card-border: rgba(255, 255, 255, 0.08);
             --gradient-text: linear-gradient(135deg, #a5b4fc 0%, #6366f1 50%, #c084fc 100%);
             --btn-gradient: linear-gradient(135deg, #6366f1, #a855f7);
+            --handwriting-gradient: linear-gradient(120deg, #e0e7ff 0%, #a5b4fc 30%, #c084fc 70%, #f472b6 100%);
         }
 
         * {
@@ -104,19 +105,69 @@
             position: relative;
         }
 
+        /* Stylish Handwriting Title Effect */
         .hero-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(3rem, 8vw, 6.5rem);
+            font-family: 'Caveat', cursive;
+            font-size: clamp(3.8rem, 10vw, 8.5rem);
             font-weight: 700;
-            background: var(--gradient-text);
+            background: var(--handwriting-gradient);
+            background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            letter-spacing: -2px;
+            letter-spacing: -1px;
             opacity: 0;
             transform: translateY(30px) scale(0.95);
-            animation: heroReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
-            text-shadow: 0 0 80px rgba(99, 102, 241, 0.3);
+            animation: heroReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s, titleShimmer 6s ease infinite, handwritingGlow 3s ease-in-out infinite alternate;
             margin-bottom: 12px;
+            line-height: 1.1;
+            position: relative;
+            padding: 0 10px;
+        }
+
+        @keyframes titleShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes handwritingGlow {
+            0% { filter: drop-shadow(0 0 15px rgba(99, 102, 241, 0.2)); }
+            100% { filter: drop-shadow(0 0 35px rgba(192, 132, 252, 0.5)); }
+        }
+
+        /* Floating Interactive Decorative Badges */
+        .floating-badge {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(12px);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #a5b4fc;
+            pointer-events: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            animation: floatBadge 5s ease-in-out infinite alternate;
+            opacity: 0;
+        }
+
+        .badge-1 {
+            top: 22%;
+            left: 8%;
+            animation-delay: 0s;
+            animation: floatBadge 6s ease-in-out infinite alternate, heroReveal 1s ease forwards 0.8s;
+        }
+
+        .badge-2 {
+            bottom: 25%;
+            right: 8%;
+            animation-delay: -3s;
+            animation: floatBadge 7s ease-in-out infinite alternate, heroReveal 1s ease forwards 1s;
+        }
+
+        @keyframes floatBadge {
+            0% { transform: translateY(0px) rotate(-2deg); }
+            100% { transform: translateY(-18px) rotate(3deg); }
         }
 
         .hero-subtitle {
@@ -141,6 +192,12 @@
             text-transform: uppercase;
             opacity: 0;
             animation: heroReveal 1s ease forwards 0.9s;
+            transition: transform 0.3s ease;
+        }
+
+        .scroll-indicator:hover {
+            transform: translateY(5px);
+            color: var(--text-main);
         }
 
         .scroll-mouse {
@@ -206,13 +263,30 @@
             border-radius: 20px;
             padding: 36px;
             backdrop-filter: blur(16px);
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
         }
 
         .card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(99, 102, 241, 0.4);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(99, 102, 241, 0.2);
         }
 
         .card-icon {
@@ -226,6 +300,14 @@
             justify-content: center;
             font-size: 1.5rem;
             margin-bottom: 20px;
+            transition: transform 0.4s ease, background 0.4s ease, color 0.4s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.15) rotate(5deg);
+            background: var(--btn-gradient);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(168, 85, 247, 0.4);
         }
 
         .card h3 {
@@ -252,6 +334,12 @@
             margin: 60px 0;
             position: relative;
             overflow: hidden;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .platform-banner:hover {
+            border-color: rgba(168, 85, 247, 0.5);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.15);
         }
 
         .platform-banner::before {
@@ -262,12 +350,24 @@
             width: 4px;
             height: 100%;
             background: var(--btn-gradient);
+            animation: pulseLine 2s infinite alternate;
+        }
+
+        @keyframes pulseLine {
+            0% { opacity: 0.6; }
+            100% { opacity: 1; filter: drop-shadow(0 0 8px #a855f7); }
         }
 
         .platform-icon {
             font-size: 3rem;
             color: #c084fc;
             flex-shrink: 0;
+            animation: iconFloat 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes iconFloat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-8px); }
         }
 
         .platform-content h3 {
@@ -292,6 +392,12 @@
             padding: 60px 30px;
             backdrop-filter: blur(20px);
             position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            transition: transform 0.4s ease;
+        }
+
+        .download-box:hover {
+            transform: translateY(-5px);
         }
 
         .download-btn {
@@ -323,7 +429,7 @@
         }
 
         .download-btn:hover i {
-            transform: translateY(3px);
+            transform: translateY(3px) scale(1.1);
         }
 
         /* Animated shine on download button */
@@ -334,7 +440,7 @@
             left: -50%;
             width: 200%;
             height: 200%;
-            background: linear-gradient(60deg, transparent, rgba(255,255,255,0.2), transparent);
+            background: linear-gradient(60deg, transparent, rgba(255,255,255,0.25), transparent);
             transform: rotate(30deg);
             animation: btnShine 4s infinite;
         }
@@ -354,6 +460,12 @@
             font-size: 0.85rem;
             color: var(--text-muted);
             margin-bottom: 20px;
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .version-badge:hover {
+            border-color: rgba(99, 102, 241, 0.5);
+            background: rgba(99, 102, 241, 0.1);
         }
 
         /* Footer */
@@ -384,6 +496,10 @@
                 justify-content: center;
                 padding: 18px 30px;
             }
+
+            .floating-badge {
+                display: none;
+            }
         }
     </style>
 </head>
@@ -398,6 +514,9 @@
 
     <!-- Hero Section -->
     <section class="hero">
+        <div class="floating-badge badge-1"><i class="fa-solid fa-bolt" style="margin-right: 6px;"></i> #RealTimeSync</div>
+        <div class="floating-badge badge-2"><i class="fa-solid fa-sparkles" style="margin-right: 6px;"></i> #SeamlessWorkflow</div>
+        
         <div class="container">
             <h1 class="hero-title">Getting Synchronous</h1>
             <p class="hero-subtitle">The seamless collaboration ecosystem engineered for modern teams and ambitious students.</p>
@@ -487,12 +606,23 @@
 
     <!-- Interactive Scripts -->
     <script>
-        // --- 1. Interactive Starfield Particle Canvas ---
+        // --- 1. Interactive Starfield & Constellation Network Canvas ---
         const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
 
         let particles = [];
-        const particleCount = 60;
+        const particleCount = 75;
+        let mouse = { x: null, y: null, radius: 120 };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+
+        window.addEventListener('mouseleave', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
@@ -510,10 +640,12 @@
             reset() {
                 this.x = Math.random() * canvas.width;
                 this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 0.5;
-                this.speedX = (Math.random() - 0.5) * 0.4;
-                this.speedY = (Math.random() - 0.5) * 0.4;
-                this.opacity = Math.random() * 0.5 + 0.2;
+                this.size = Math.random() * 2 + 0.8;
+                this.baseX = this.x;
+                this.baseY = this.y;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5 + 0.3;
             }
 
             update() {
@@ -523,6 +655,20 @@
                 if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
                     this.reset();
                 }
+
+                // Interactive Mouse Repel Effect
+                if (mouse.x !== null && mouse.y !== null) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < mouse.radius) {
+                        let force = (mouse.radius - distance) / mouse.radius;
+                        let directionX = dx / distance;
+                        let directionY = dy / distance;
+                        this.x -= directionX * force * 3;
+                        this.y -= directionY * force * 3;
+                    }
+                }
             }
 
             draw() {
@@ -530,6 +676,26 @@
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.fill();
+            }
+        }
+
+        function connectParticles() {
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a; b < particles.length; b++) {
+                    let dx = particles[a].x - particles[b].x;
+                    let dy = particles[a].y - particles[b].y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 110) {
+                        let opacity = (1 - distance / 110) * 0.15;
+                        ctx.strokeStyle = `rgba(168, 85, 247, ${opacity})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
             }
         }
 
@@ -543,6 +709,7 @@
                 p.update();
                 p.draw();
             });
+            connectParticles();
             requestAnimationFrame(animateCanvas);
         }
 
